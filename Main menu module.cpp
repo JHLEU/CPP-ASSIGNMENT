@@ -3,7 +3,7 @@
 using namespace std;
 
 
-void main()
+void menu_page()
 {
 	cout << setw(20) << setfill('-') << " " << endl;
 	cout << setw(10) << setfill(' ') << right << "Main ";
@@ -11,7 +11,7 @@ void main()
 	cout << setw(20) << setfill('-') << right << " " << endl;
 
 	int choice;
-	bool invalid_selection;
+	bool invalid_selection = false;
 	do {
 		cout << "Press [0] Sign In" << "\n"
 			<< "Press [1] Sign Up" << "\n"
@@ -49,6 +49,6 @@ void main()
 
 		}
 
-	} while (invalid_selection = true);
+	} while (invalid_selection == true);
 
 }
