@@ -1,16 +1,23 @@
 #include<iostream>
+#include<iomanip>
 using namespace std;
 
 
-void main() {
+void main_menu()
+{
+	cout << setw(20) << setfill('-') << " " << endl;
+	cout << setw(10) << setfill(' ') << right << "Main ";
+	cout << setw(10) << setfill(' ') << left << "Menu";
+	cout << setw(20) << setfill('-') << " " << endl;
 	int choice;
+	bool invalid_selection;
 	do {
-		cout << "0. Sign in" << endl
-			<< "1. Sign up" << endl
-			<< "2. Admin" << endl
-			<< "3. Feedback" << endl
-			<< "4. Exis" << endl
-			<< "Enter your choice > ";
+		cout << "Press [0] Sign In" << "\n"
+			 << "Press [2] Sign Up" << "\n"
+			 << "Press  " << "\n"
+			 << "3. Feedback" << endl
+			 << "4. Exis" << endl
+			 << "Enter your choice > ";
 		cin >> choice;
 		cout << endl;
 
