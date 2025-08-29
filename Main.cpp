@@ -1,16 +1,25 @@
 #include<iostream>
+#include<iomanip>
 using namespace std;
 
 
-void main() {
+void main()
+{
+	cout << setw(20) << setfill('-') << " " << endl;
+	cout << setw(10) << setfill(' ') << right << "Main ";
+	cout << setw(10) << setfill(' ') << left << "Menu" << endl;
+	cout << setw(20) << setfill('-') << right << " " << endl;
+
 	int choice;
+	bool invalid_selection;
 	do {
-		cout << "0. Sign in" << endl
-			<< "1. Sign up" << endl
-			<< "2. Admin" << endl
-			<< "3. Feedback" << endl
-			<< "4. Exis" << endl
-			<< "Enter your choice > ";
+		cout << "Press [0] Sign In" << "\n"
+			<< "Press [1] Sign Up" << "\n"
+			<< "Press [2] Sign Up" << "\n"
+			<< "Press [3] Sign Up" << "\n"
+			<< "Press [4] Sign Up" << "\n"
+			<< "Press [5] Sign Up" << "\n";
+
 		cin >> choice;
 		cout << endl;
 
@@ -34,15 +43,12 @@ void main() {
 			cout << "=====================================\n";
 			break;
 		default:
-			cout << "you enter an incalid choice please again.";
+			cout << "You entered a invalid choice, please try again !";
+			invalid_selection = true;
 			break;
 
 		}
 
-		if (choice < 0 || choice > 4) {
-			cout << "You enter an invalid choice please enter again.\n" << endl;
-		}
-
-	} while (choice != 4);
+	} while (invalid_selection = true);
 
 }
