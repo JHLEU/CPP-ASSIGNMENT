@@ -15,10 +15,10 @@ void menu_page()
 	do {
 		cout << "Press [0] Sign In" << "\n"
 			<< "Press [1] Sign Up" << "\n"
-			<< "Press [2] Sign Up" << "\n"
-			<< "Press [3] Sign Up" << "\n"
-			<< "Press [4] Sign Up" << "\n"
-			<< "Press [5] Sign Up" << "\n";
+			<< "Press [2] Admin Login" << "\n"
+			<< "Press [3] Feed Back" << "\n"
+			<< "Press [4] Exit" << "\n";
+			
 
 		cin >> choice;
 		cout << endl;
