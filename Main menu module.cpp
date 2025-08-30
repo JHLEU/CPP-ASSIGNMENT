@@ -1,25 +1,34 @@
 #include<iostream>
 #include<iomanip>
+#include<thread>
+#include<chrono>
+#include<cstdlib>
 using namespace std;
 void feedBack();
+void logo();
 
 
 void menu_page()
 {
-	cout << setw(20) << setfill('-') << " " << endl;
-	cout << setw(10) << setfill(' ') << right << "Main ";
-	cout << setw(10) << setfill(' ') << left << "Menu" << endl;
-	cout << setw(20) << setfill('-') << right << " " << endl;
 
 	int choice;
-	bool invalid_selection = false;
+	bool input_invalid = false;
 	do {
-		cout << "Press [0] Sign In" << "\n"
-			<< "Press [1] Sign Up" << "\n"
-			<< "Press [2] Admin Login" << "\n"
-			<< "Press [3] Feed Back" << "\n"
-			<< "Press [4] Exit" << "\n";
-			
+		system("cls");
+
+		logo();
+		cout << "============================================================\n";
+		cout << "\t\t\tMain Menu\n";
+		cout << "============================================================" << endl;
+	
+		cout << "\t\tPress [0] Sign In" << "\n"
+			<< "\t\tPress [1] Sign Up" << "\n"
+			<< "\t\tPress [2] Feedback" << "\n"
+			<< "\t\tPress [3] Admin Login" << "\n"
+			<< "\t\tPress [4] Exit" << "\n";
+		cout << "============================================================" << endl;
+		cout << "Selection [0 - 4] : ";
+
 
 		cin >> choice;
 		cout << endl;
@@ -28,28 +37,40 @@ void menu_page()
 		case 0:
 			//go to signIn module
 			break;
+
+
 		case 1:
 			//go to signUp module
 			break;
+
+
 		case 2:
-			//go to Admin module
-			break;
-		case 3:
 			feedBack();
 			break;
-		case 4:
-			cout << "\n=====================================\n";
-			cout << "     Thank you for using our system! \n";
-			cout << "           See you again :)          \n";
-			cout << "=====================================\n";
+
+
+		case 3:
+			//go to Admin module
 			break;
+
+
+		case 4:
+			system("cls");
+			cout << "\n============================================================\n";
+			cout << "                Thank you for using our system!\n";
+			cout << "                       See you again :)          \n";
+			cout << "============================================================" << endl;
+			break;
+
+
 		default:
-			cout << "You entered a invalid choice, please try again !";
-			invalid_selection = true;
+			cout << "You entered a invalid choice, please try again !" << endl;
+			input_invalid = true;
+			this_thread::sleep_for(chrono::seconds(1));
 			break;
 
 		}
 
-	} while (invalid_selection == true);
+	} while (input_invalid == true);
 
 }
