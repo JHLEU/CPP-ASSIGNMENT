@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="feedback.cpp" />
     <ClCompile Include="Main Funtion.cpp" />
     <ClCompile Include="Main menu module.cpp" />
     <ClCompile Include="option.cpp" />

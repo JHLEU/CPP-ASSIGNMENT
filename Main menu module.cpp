@@ -1,6 +1,7 @@
 #include<iostream>
 #include<iomanip>
 using namespace std;
+void feedBack();
 
 
 void menu_page()
@@ -34,7 +35,7 @@ void menu_page()
 			//go to Admin module
 			break;
 		case 3:
-			//go to Feedback
+			feedBack();
 			break;
 		case 4:
 			cout << "\n=====================================\n";
