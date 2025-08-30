@@ -23,11 +23,11 @@ void menu_page()
 	
 		cout << "\t\tPress [0] Sign In" << "\n"
 			<< "\t\tPress [1] Sign Up" << "\n"
-			<< "\t\tPress [2] Admin Login" << "\n"
-			<< "\t\tPress [3] Feed Back" << "\n"
+			<< "\t\tPress [2] Feedback" << "\n"
+			<< "\t\tPress [3] Admin Login" << "\n"
 			<< "\t\tPress [4] Exit" << "\n";
-			
-		cout << "Selection : ";
+		cout << "============================================================" << endl;
+		cout << "Selection [0 - 4] : ";
 
 
 		cin >> choice;
@@ -37,25 +37,36 @@ void menu_page()
 		case 0:
 			//go to signIn module
 			break;
+
+
 		case 1:
 			//go to signUp module
 			break;
+
+
 		case 2:
-			//go to Admin module
-			break;
-		case 3:
 			feedBack();
 			break;
+
+
+		case 3:
+			//go to Admin module
+			break;
+
+
 		case 4:
+			system("cls");
 			cout << "\n============================================================\n";
 			cout << "                Thank you for using our system!\n";
 			cout << "                       See you again :)          \n";
 			cout << "============================================================" << endl;
 			break;
+
+
 		default:
 			cout << "You entered a invalid choice, please try again !" << endl;
 			input_invalid = true;
-			this_thread::sleep_for(chrono::seconds(2));
+			this_thread::sleep_for(chrono::seconds(1));
 			break;
 
 		}
