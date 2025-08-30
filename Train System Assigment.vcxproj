@@ -124,9 +124,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="feedback.cpp" />
+    <ClCompile Include="Logo.cpp" />
     <ClCompile Include="Main Funtion.cpp" />
     <ClCompile Include="Main menu module.cpp" />
     <ClCompile Include="option.cpp" />
+    <ClCompile Include="Sign Up module.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
