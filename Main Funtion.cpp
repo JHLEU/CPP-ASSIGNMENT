@@ -9,5 +9,5 @@ void menu_page();
 int main()
 {
 	menu_page();
-	cout << " hallo byebye";
+
 }
