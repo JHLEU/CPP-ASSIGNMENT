@@ -1,10 +1,11 @@
+/* 
 #include<iostream>
 
 using namespace std;
 string userName;
 int password;
 
-void sign_Up() {
+void sign_U2p() {
 
 	cout << "=================================" << endl;
 	do {
@@ -53,3 +54,4 @@ void sign_Up() {
 
 
 }
+*/
