@@ -46,13 +46,13 @@ void feedBack()
 			this_thread::sleep_for(chrono::seconds(1));
 			input_invalid = true;
 		}
-		cin.ignore();
-		cout << "Press any key to go back to main menu.";
-		(void)getchar();
-		return menu_page();
 
+	} while (input_invalid == true);
 
-	} while (input_invalid = true);
+	cin.ignore();
+	cout << "Press enter to go back to main menu.";
+	(void)getchar();
+	return menu_page();
 
 
 
