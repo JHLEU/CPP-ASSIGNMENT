@@ -21,40 +21,40 @@ void menu_page()
 		cout << "\t\t\tMain Menu\n";
 		cout << "============================================================" << endl;
 	
-		cout << "\t\tPress [0] Sign In" << "\n"
-			<< "\t\tPress [1] Sign Up" << "\n"
-			<< "\t\tPress [2] Feedback" << "\n"
-			<< "\t\tPress [3] Admin Login" << "\n"
-			<< "\t\tPress [4] Exit" << "\n";
+		cout << "\t\tPress [1] Sign In" << "\n"
+			<< "\t\tPress [2] Sign Up" << "\n"
+			<< "\t\tPress [3] Feedback" << "\n"
+			<< "\t\tPress [4] Admin Login" << "\n"
+			<< "\t\tPress [0] Exit" << "\n";
 		cout << "============================================================" << endl;
-		cout << "Selection [0 - 4] : ";
+		cout << "Selection [1 - 4] : ";
 
 
 		cin >> choice;
 		cout << endl;
 
 		switch (choice) {
-		case 0:
-			sign_up();//go to signIn module 还没做完
-			break;
-
-
 		case 1:
-			//go to signUp module
+			//go to signIn module 还没做完
 			break;
 
 
 		case 2:
-			feedBack();
+			sign_up();//go to signUp module
 			break;
 
 
 		case 3:
-			//go to Admin module
+			feedBack();
 			break;
 
 
 		case 4:
+			//go to Admin module
+			break;
+
+
+		case 0:
 			system("cls");
 			cout << "\n============================================================\n";
 			cout << "                Thank you for using our system!\n";
