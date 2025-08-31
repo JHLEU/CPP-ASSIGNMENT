@@ -51,7 +51,7 @@ void feedBack()
 
 	cin.ignore();
 	cout << "Press enter to go back to main menu.";
-	(void)getchar();
+	cin.get();
 	return menu_page();
 
 
