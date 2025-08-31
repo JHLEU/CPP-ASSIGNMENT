@@ -2,7 +2,7 @@
 #include <iomanip>
 #include <string>
 #include <fstream>
-
+#include <vector>
 using namespace std;
 
 void sign_up()
@@ -25,9 +25,17 @@ void sign_up()
 
 	size_t username_length = username.length();
 	size_t password_length = password.length();
-	if (username.length() < 4 || password.length() <) {
+	if (username_length < 4) {
 		cout << "Username must be at least 4 characters Long !";
 	}
+	else if (password_length < 4) {
+		cout << "Password must be at least 4 characters Long !";
+	}
+
+	vector<string> user_credentials = { username, password };
+
+	ofstream file("user_credentials.txt");
+
 
 
 
