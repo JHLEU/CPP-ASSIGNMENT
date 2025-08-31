@@ -37,6 +37,7 @@ void option(string username) {  //display user name
 		case 0:
 			//go to timetable
 			vidChoice = false;
+
 			break;
 		case 1:
 			cout << "\nEnter any key to log out...\n\n";

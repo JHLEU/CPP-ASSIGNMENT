@@ -1,4 +1,4 @@
-#include<iostream>
+﻿#include<iostream>
 #include<iomanip>
 #include<thread>
 #include<chrono>
@@ -6,7 +6,7 @@
 using namespace std;
 void feedBack();
 void logo();
-
+void sign_up();
 
 void menu_page()
 {
@@ -35,7 +35,7 @@ void menu_page()
 
 		switch (choice) {
 		case 0:
-			//go to signIn module
+			sign_up();//go to signIn module 还没做完
 			break;
 
 
