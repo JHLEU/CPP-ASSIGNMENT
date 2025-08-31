@@ -47,7 +47,7 @@ void feedBack()
 			input_invalid = true;
 		}
 		cin.ignore();
-		cout << "Press any key to go back to main menu.";
+		cout << "Press any enter to go back to main menu.";
 		(void)getchar();
 		return menu_page();
 
