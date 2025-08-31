@@ -1,42 +1,58 @@
 #include<iostream>
+#include<thread>
+#include<chrono>
 using namespace std;
 
-void feedBack() {
+void menu_page();
 
-	system("cls");
-	cout << "=======================" << endl
-		<< "        Feedback" << endl
-		<< "=========================" << endl
-		<< "[1]Poor" << endl
-		<< "[2]Fair" << endl
-		<< "[3]Average" << endl
-		<< "[4]Good" << endl
-		<< "[5]Excellent" << endl;
-	int rating;
-	bool val=true;
+void feedBack() 
+{
+	int selection;
+	bool input_invalid = false;
 
 	do {
-		cout << "\nPlease rate your experience [1-5] :";
-		cin >> rating;
-		cout << "\n";
-		if (rating >= 1 && rating <= 5) {
-			cout << "Thank you for your feedback! You rated us [" << rating << "] out of 5.\n" << endl;
-			if (rating < 3) {
-				cout << "We're sorry to hear you didn't have a great experience. We'll strice to improve.\n" << endl;
+		system("cls");
+		cout << "============================================================\n";
+		cout << "                          Feedback\n";
+		cout << "============================================================" << endl
+			<< "\t\t[1]Poor\n"
+			<< "\t\t[2]Fair\n"
+			<< "\t\t[3]Average\n"
+			<< "\t\t[4]Good\n"
+			<< "\t\t[5]Excellent\n"
+			<< "\t\t[0]Abort Rating\n";
+		cout << "============================================================" << endl;
+		cout << "\nPlease rate your experience [1 - 5] : ";
+		cin >> selection;
+		cout << endl;
+
+		if (selection >= 1 && selection <= 5) {
+			cout << "Thank you for your feedback! You rated us [" << selection << "] out of 5." << endl;
+
+			if (selection < 3) {
+				cout << "We're sorry to hear you didn't have a great experience. We'll strive to improve." << endl;
 
 			}
 			else {
-				cout << "We're glad you had a positive experience! Thank you for your support.\n" << endl;
+				cout << "We're glad you had a positive experience! Thank you for your support." << endl;
 			}
-			val = false;
 
+		}
+		else if (selection == 0) {
+			return menu_page();
 		}
 		else {
 			cout << "Invalid rating. Please rate your experience from 1 to 5.\n" << endl;
-
-			val = true;
+			this_thread::sleep_for(chrono::seconds(1));
+			input_invalid = true;
 		}
-	} while (val);
+		cin.ignore();
+		cout << "Press any key to go back to main menu.";
+		(void)getchar();
+		return menu_page();
+
+
+	} while (input_invalid = true);
 
 
 
