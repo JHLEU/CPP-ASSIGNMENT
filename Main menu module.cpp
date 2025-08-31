@@ -3,6 +3,8 @@
 #include<thread>
 #include<chrono>
 #include<cstdlib>
+//coded by michong
+//optimized by JHOW
 using namespace std;
 void feedBack();
 void logo();

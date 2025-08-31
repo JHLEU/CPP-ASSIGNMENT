@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include<iomanip>
+//coded by JHOW
 
 using namespace std;
 
