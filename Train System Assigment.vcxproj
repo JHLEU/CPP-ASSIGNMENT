@@ -131,7 +131,7 @@
     <ClCompile Include="Sign In module.cpp" />
     <ClCompile Include="sign in.cpp" />
     <ClCompile Include="Sign Up module.cpp" />
-    <ClCompile Include="time table.cpp" />
+    <ClCompile Include="displaycal.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
