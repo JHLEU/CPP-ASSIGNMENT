@@ -6,10 +6,11 @@
 
 using namespace std;
 void menu_page();
-void option();
+void option(string username);
 
 void Sign_In()
 {
+	system("cls");
 	cout << "============================================================\n";
 	cout << "\t\t\tSign In\n";
 	cout << "============================================================" << endl;
@@ -92,11 +93,20 @@ void Sign_In()
 					return option(username);
 				}
 				else {
-					cout << "User not found !" << endl;
+					cout << "============================================================" << endl;
+					if (username != valid_username) {
+						cout << "User not found !" << endl;
+					}
+					else if (password != valid_password) {
+						cout << "Incorrect password !" << endl;
+					}
 					do
 					{
 						cout << "Do you want to enter again ?\n"
-							<< "[      Y : Retry      ]  [N : Back to main menu]" << endl;
+							 << "[      Y : Retry      ]  [ N : Back to main menu ]" << endl;
+						cout << "============================================================" << endl;
+						cout << "Selection : ";
+
 						cin >> select;
 						select = toupper(select);
 						cout << endl;
