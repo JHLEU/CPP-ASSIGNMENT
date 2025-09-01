@@ -1,5 +1,5 @@
 #include<iostream>
-//coded by Michong
+//coded by zhiquan
 //optimized by JH
 using namespace std;
 void menu_page();

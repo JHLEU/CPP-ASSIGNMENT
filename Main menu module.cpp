@@ -3,7 +3,7 @@
 #include<thread>
 #include<chrono>
 #include<cstdlib>
-//coded by michong
+//coded by zhiquan
 //optimized by JHOW
 using namespace std;
 void feedBack();
