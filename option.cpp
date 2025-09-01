@@ -22,11 +22,11 @@ void option(string username) {  //display user name
 
 	int select;
 
-	cout << "======================" << endl
-		<< "     Welcome Back, " << endl //username << endl
-		<< "=======================" << endl
-		<< "press [0] Booking Ticket" << endl
-		<< "press [1] Log Out" << endl
+	cout << "============================================================\n";
+	cout << "     Welcome Back, " << username << endl;
+	cout << "============================================================\n"
+		<< "press [1] Booking Ticket" << endl
+		<< "press [0] Log Out" << endl
 		<< endl;
 
 	bool vidChoice = true;
@@ -36,13 +36,13 @@ void option(string username) {  //display user name
 		cin >> select;
 
 		switch (select) {
-		case 0:
+		case 1:
 			//go to timetable
 			vidChoice = false;
 
 			break;
-		case 1:
-			cout << "\nEnter any key to log out...\n\n";
+
+		case 0:
 			menu_page();
 			vidChoice = false;
 			break;
