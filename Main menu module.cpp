@@ -9,6 +9,7 @@ using namespace std;
 void feedBack();
 void logo();
 void sign_up();
+void Sign_In();
 
 void menu_page()
 {
@@ -37,7 +38,7 @@ void menu_page()
 
 		switch (choice) {
 		case 1:
-			//go to signIn module 还没做完
+			Sign_In();
 			break;
 
 
