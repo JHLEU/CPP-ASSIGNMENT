@@ -4,6 +4,7 @@
 using namespace std;
 void menu_page();
 void time_table();
+void add_ticket();
 
 void option(string username) {  //display user name
 	system("cls");  //clear screen
@@ -37,15 +38,15 @@ void option(string username) {  //display user name
 
 		switch (select) {
 		case 1:
-			time_table();//go to timetable
+			add_ticket();//go to add ticket module
 			vidChoice = false;
-
 			break;
 
 		case 0:
 			menu_page();
 			vidChoice = false;
 			break;
+
 		default:
 			cout << "Please Enter a valud choice";
 			vidChoice = true;

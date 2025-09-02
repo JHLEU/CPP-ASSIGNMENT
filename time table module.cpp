@@ -3,6 +3,7 @@
 using namespace std;
 
 void menu_page();
+void add_ticket();
 
 void time_table() {
 
@@ -12,7 +13,7 @@ void time_table() {
 	cout << setw(100) << setfill('=') << "\n";
 	
 	//display time table
-	cout << setw(5) << setfill(' ') << right << "No."
+	cout << setw(5) << setfill(' ') << left << "No."
 		<< setw(20) << "Train Service" 
 		<< setw(15) << "origin" 
 		<< setw(15) << "Destination"
@@ -22,7 +23,7 @@ void time_table() {
 	
 	cout << setw(100) << setfill('-') << endl;
 
-	cout << setw(5)  << setfill(' ') << right << "1" 
+	cout << setw(5)  << setfill(' ') << left << "1" 
 		<< setw(20) << "plantinum - 0123"
 		<< setw(15) << "KL"
 		<< setw(15) << "pinang"
@@ -30,7 +31,7 @@ void time_table() {
 		<< setw(15) << "2h"
 		<< setw(15) << "RM 50" << endl;
 
-	cout << setw(5) << "2"
+	cout << setw(5) << setfill(' ') << left << "2"
 		<< setw(20) << "plantinum - 0125"
 		<< setw(15) << "pinang"
 		<< setw(15) << "KL"
@@ -38,7 +39,7 @@ void time_table() {
 		<< setw(15) << "2h 30m"
 		<< setw(15) << "RM 50" << endl;
 
-	cout << setw(5) << "3"
+	cout << setw(5) << setfill(' ') << left << "3"
 		<< setw(20) << "plantinum - 0709"
 		<< setw(15) << "KL"
 		<< setw(15) << "johor"
@@ -46,7 +47,7 @@ void time_table() {
 		<< setw(15) << "2h"
 		<< setw(15) << "RM 45" << endl;
 
-	cout << setw(5) << "4"
+	cout << setw(5) << setfill(' ') << left << "4"
 		<< setw(20) << "plantinum - 1023"
 		<< setw(15) << "Johor"
 		<< setw(15) << "KL"
@@ -55,35 +56,5 @@ void time_table() {
 		<< setw(15) << "RM 45" << endl << endl;
 
 	cout << setw(100) << setfill('=') << "\n";
-
-
-	bool vidChoice = true;
-	int select;
-
-	do {
-		cout << "press [1] Add Ticket" << endl;
-		cout << "press [0] Log Out" << endl;
-			
-
-		cout << "Enter your choice : ";
-		cin >> select;
-
-		switch (select) {
-		case 1:
-			//go to add ticket
-			vidChoice = false;
-
-			break;
-
-		case 0:
-			menu_page();
-			vidChoice = false;
-			break;
-		default:
-			cout << "Please Enter a valud choice";
-			vidChoice = true;
-			break;
-		}
-	} while (vidChoice);
 
 }

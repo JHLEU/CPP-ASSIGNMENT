@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Add Ticket.cpp" />
     <ClCompile Include="feedback.cpp" />
     <ClCompile Include="Logo.cpp" />
     <ClCompile Include="Main Funtion.cpp" />
