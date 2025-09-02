@@ -129,7 +129,7 @@
     <ClCompile Include="Main menu module.cpp" />
     <ClCompile Include="option.cpp" />
     <ClCompile Include="Sign In module.cpp" />
-    <ClCompile Include="sign in.cpp" />
+    <ClCompile Include="time table module.cpp" />
     <ClCompile Include="Sign Up module.cpp" />
     <ClCompile Include="displaycal.cpp" />
   </ItemGroup>

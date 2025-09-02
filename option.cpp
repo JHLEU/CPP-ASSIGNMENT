@@ -3,7 +3,7 @@
 //optimized by JH
 using namespace std;
 void menu_page();
-
+void time_table();
 
 void option(string username) {  //display user name
 	system("cls");  //clear screen
@@ -37,7 +37,7 @@ void option(string username) {  //display user name
 
 		switch (select) {
 		case 1:
-			//go to timetable
+			time_table();//go to timetable
 			vidChoice = false;
 
 			break;

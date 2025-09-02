@@ -97,7 +97,7 @@ void Sign_In()
 					if (username != valid_username) {
 						cout << "User not found !" << endl;
 					}
-					else if (password != valid_password) {
+					if (password != valid_password) {
 						cout << "Incorrect password !" << endl;
 					}
 					do
