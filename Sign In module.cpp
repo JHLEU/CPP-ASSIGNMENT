@@ -74,68 +74,57 @@ void Sign_In()
 
 	}
 	else {
-		//store user credential
 		fstream user_credential;
-		user_credential.open("user_credential.txt", ios::in);// read from txt file
+		user_credential.open("user_credential.txt", ios::in);
 
 		if (user_credential.is_open()) {
 			string valid_username;
 			string valid_password;
+			bool found = false;
 
-			while (getline(user_credential, valid_username) && (getline(user_credential, valid_password))) {
+			while (getline(user_credential, valid_username) && getline(user_credential, valid_password)) {
 				if (username == valid_username && password == valid_password) {
 					cout << "============================================================" << endl;
 					cout << "You have successfully Sign in !\n"
 						<< "Press Enter to proceed";
-
 					user_credential.close();
 					cin.get();
-					return option(username);
-				}
-				else {
-					cout << "============================================================" << endl;
-					if (username != valid_username) {
-						cout << "User not found !" << endl;
-					}
-					if (password != valid_password) {
-						cout << "Incorrect password !" << endl;
-					}
-					do
-					{
-						cout << "Do you want to enter again ?\n"
-							 << "[      Y : Retry      ]  [ N : Back to main menu ]" << endl;
-						cout << "============================================================" << endl;
-						cout << "Selection : ";
-
-						cin >> select;
-						select = toupper(select);
-						cout << endl;
-
-						//loop back and input validation
-						switch (select) {
-						case 'Y':
-							Sign_In();
-							break;
-
-						case 'N':
-							menu_page();
-							break;
-
-						default:
-							system("cls");
-							cout << "Please Enter Y or N only !" << endl;
-							retry = true;
-							break;
-						}
-
-					} while (retry == true);
+					option(username);
+					return;
 				}
 			}
+			user_credential.close();
+
+			// If no match found, show error and retry options
+			cout << "============================================================" << endl;
+			cout << "User not found or incorrect password!" << endl;
+			do {
+				cout << "Do you want to enter again ?\n"
+				 << "[      Y : Retry      ]  [ N : Back to main menu ]" << endl;
+				cout << "============================================================" << endl;
+				cout << "Selection : ";
+
+				cin >> select;
+				select = toupper(select);
+				cout << endl;
+
+				switch (select) {
+				case 'Y':
+					retry = false;
+					Sign_In();
+					return;
+				case 'N':
+					retry = false;
+					menu_page();
+					return;
+				default:
+					system("cls");
+					cout << "Please Enter Y or N only !" << endl;
+					retry = true;
+					break;
+				}
+			} while (retry == true);
 		}
-		
-
-
-		
 	}
 	
 }
