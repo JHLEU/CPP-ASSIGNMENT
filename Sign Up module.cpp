@@ -78,8 +78,8 @@ void sign_up()
 		user_credential.open("user_credential.txt", ios::app);//write into txt file
 
 		if (user_credential.is_open()) {
-			user_credential << username << endl;
-			user_credential << password << endl;
+			user_credential << username;
+			user_credential << endl << password << endl;
 			user_credential.close();
 		}
 		cout << "============================================================" << endl;
