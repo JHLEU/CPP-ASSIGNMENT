@@ -75,7 +75,7 @@ void add_ticket() {
 	cout << setw(20) << left << "|" << setw(10) << "Pax" << ": " << setw(69) << pax << "|" << endl;
 	cout << setw(20) << left << "|" << setw(10) << "From" << ": " << setw(69) << name << "|" << endl;
 	cout << setw(20) << left << "|" << setw(10) << "To" << ": " << setw(69) << name << "|" << endl;
-	cout << setw(20) << left << "|" << setw(10) << "Departure"<< ": " << setw(69) << departure_day <<  "/9/2025" << "|" << endl;
+	cout << setw(20) << left << "|" << setw(10) << "Departure"<< ": "<< departure_day << setw(67) << "/9/2025" << "|" << endl;
 
 
 		
