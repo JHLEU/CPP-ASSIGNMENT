@@ -1,14 +1,15 @@
+//code by yihang
 #include<iostream>
 #include<iomanip>
 #include<string>
-#include<fstream>
-#include<cstdlib>
+
 
 using namespace std;
 
 void displaycal();
 void time_table();
-//void payment();
+void choicePayment();
+
 
 void add_ticket() {
 
@@ -138,11 +139,13 @@ void add_ticket() {
 
 	//select seat
 	bool valid_input = true;
-	
+
+	cout << " [x] is already reserved." << endl;
+
 	for (int i = 1; i <= pax; i++) //loop for pax
 	{
 		do {
-			cout << " [x] is already reserved." << endl;
+			
 			cout << " Please enter seat[A0]: ";
 			cin >> seat;
 
@@ -206,5 +209,7 @@ void add_ticket() {
 	
 	cout << "\nPress any key to go to Payment Page...";
 	cin.get();
-	//payment();
+
+	choicePayment();
+
 }
