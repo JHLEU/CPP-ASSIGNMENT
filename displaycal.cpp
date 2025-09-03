@@ -27,7 +27,7 @@ void displaycal () {
             cout << "\033[31m"; // red
         }
 
-        cout << setw(4) << d;
+        cout << setw(4) << setfill(' ') << d;
         if ((startDay + d) % 7 == 0) {
             cout << endl;
         }
