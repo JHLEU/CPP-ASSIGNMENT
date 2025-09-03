@@ -124,15 +124,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Add Ticket.cpp" />
+    <ClCompile Include="choosePayment.cpp" />
     <ClCompile Include="feedback.cpp" />
     <ClCompile Include="Logo.cpp" />
     <ClCompile Include="Main Funtion.cpp" />
     <ClCompile Include="Main menu module.cpp" />
+    <ClCompile Include="online bank.cpp" />
     <ClCompile Include="option.cpp" />
     <ClCompile Include="Sign In module.cpp" />
     <ClCompile Include="time table module.cpp" />
     <ClCompile Include="Sign Up module.cpp" />
     <ClCompile Include="displaycal.cpp" />
+    <ClCompile Include="TNG.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

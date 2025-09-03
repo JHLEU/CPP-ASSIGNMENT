@@ -98,6 +98,7 @@ void add_ticket() {
 		to = "KL";
 	}
 
+
 	cout << setw(10) << left << "|" << setw(10) << "Name" << ": " << setw(27) << name << "|" << endl;
 	cout << setw(10) << left << "|" << setw(10) << "Pax" << ": " << setw(27) << pax << "|" << endl;
 	cout << setw(10) << left << "|" << setw(10) << "From" << ": " << setw(27) << from << "|" << endl;
