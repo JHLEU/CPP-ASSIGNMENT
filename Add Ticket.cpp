@@ -1,14 +1,15 @@
+//code by yihang
 #include<iostream>
 #include<iomanip>
 #include<string>
-#include<fstream>
-#include<cstdlib>
+
 
 using namespace std;
 
 void displaycal();
 void time_table();
-//void payment();
+void choicePayment();
+
 
 void add_ticket() {
 
@@ -20,10 +21,13 @@ void add_ticket() {
 
 	system("cls");
 
-	cout << setw(100) << setfill('=') << "\n"; //============================================================
-	cout << setw(45) << setfill(' ') << "Add Ticket" << endl;
-	cout << setw(100) << setfill('=') << "\n"; //============================================================
+	cout << setw(100) << setfill('='); //============================================================
+	cout << endl;
 
+	cout << setw(45) << setfill(' ') << "Add Ticket" << endl;
+	
+	cout << setw(100) << setfill('='); //============================================================
+	cout << endl;
 	//display time table
 	time_table();
 
@@ -42,8 +46,6 @@ void add_ticket() {
 		}
 	} while (train_no < 1 || train_no > 4);
 
-	system("cls");
-
 	displaycal();
 
 	do {
@@ -60,44 +62,50 @@ void add_ticket() {
 	system("cls");
 
 	//display ticket
-	cout << setw(50) << setfill('-') << "\n" << endl; //-------------------------------------------------------------
-
-	if (train_no == 1) {
-		cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0123" << "|\n";
-	}
-	else if (train_no == 2) {
-		cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0125" << "|\n";
-	}
-	else if (train_no == 3) {
-		cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0709" << "|\n";
-	}
-	else if (train_no == 4) {
-		cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 1023" << "|\n";
-	}
-
-	cout << setw(50) << setfill('-') << "\n" << endl; //-------------------------------------------------------------
-
-	//display ticket details
-	cout << setfill(' ');
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
 
 	string from, to;
-	if (train_no == 1) {
-		from = "KL";
-		to = "pinang";
-	}
-	else if (train_no == 2) {
-		from = "pinang";
-		to = "KL";
-	}
-	else if (train_no == 3) {
-		from = "KL";
-		to = "johor";
-	}
-	else if (train_no == 4) {
-		from = "johor";
-		to = "KL";
+	int price_per_seat;
+	switch (train_no)
+	{
+		case 1:
+			cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0123" << "|\n";
+			from = "KL";
+			to = "pinang";
+			price_per_seat = 50;
+			break;
+
+		case 2:	
+			cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0125" << "|\n";
+			from = "pinang";
+			to = "KL";
+			price_per_seat = 50;
+			break;
+		
+		case 3:
+			cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 0709" << "|\n";
+			from = "KL";
+			to = "johor";
+			price_per_seat = 45;
+			break;
+		
+		case 4:
+			cout << setw(10) << setfill(' ') << left << "|" << setw(39) << "paltinum - 1023" << "|\n";
+			from = "johor";
+			to = "KL";
+			price_per_seat = 45;
+			break;
 	}
 
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
+	
+	//display ticket details
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
+	
+	cout << setfill(' ');
 
 	cout << setw(10) << left << "|" << setw(10) << "Name" << ": " << setw(27) << name << "|" << endl;
 	cout << setw(10) << left << "|" << setw(10) << "Pax" << ": " << setw(27) << pax << "|" << endl;
@@ -105,12 +113,17 @@ void add_ticket() {
 	cout << setw(10) << left << "|" << setw(10) << "To" << ": " << setw(27) << to << "|" << endl;
 	cout << setw(10) << left << "|" << setw(10) << "Departure" << ": " << departure_day << setw(25) << "/9/2025" << "|" << endl;
 
-	cout << setw(50) << setfill('-') << "\n" << endl; //-------------------------------------------------------------
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
 
 	//display seat available
-	cout << setw(40) << setfill('-') << "\n" << endl; //-----------------------------------------
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
+	
 	cout << setw(10) << setfill(' ') << left << "|" << setw(28) << "Seat Available" << "|\n";
-	cout << setw(40) << setfill('-') << "\n" << endl; //-----------------------------------------
+	
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
 
 	//display seat layout
 	cout << setw(4) << setfill(' ') << left << "|"
@@ -134,15 +147,21 @@ void add_ticket() {
 	cout << setw(4) << setfill(' ') << left << "|"
 		<< setw(8) << "[X]" << setw(8) << "[B10]" << setw(8) << "[C10]" << setw(8) << "[D10]" << setw(4) << right << "|\n";
 
-	cout << setw(40) << setfill('-') << "\n" << endl; //-----------------------------------------
+	cout << setw(40) << setfill('='); //============================================================
+	cout << endl;
+	cout << endl;
+
+	cout << setfill(' ') << left;
 
 	//select seat
 	bool valid_input = true;
-	
+
+	cout << "[x] is already reserved." << endl;
+
 	for (int i = 1; i <= pax; i++) //loop for pax
 	{
 		do {
-			cout << " [x] is already reserved." << endl;
+			
 			cout << " Please enter seat[A0]: ";
 			cin >> seat;
 
@@ -172,39 +191,38 @@ void add_ticket() {
 	system("cls");
 
 	//display receipt
-	cout << setw(60) << setfill('-') << "\n"; //-------------------------------------------------------------
+	cout << setw(60) << setfill('='); //============================================================
+	cout << endl;
 
 	cout << setw(35) << setfill(' ') << "Display Receipt" << endl;
 
-	cout << setw(60) << setfill('-') << "\n\n"; //------------------------------------------------------------
+	cout << setw(60) << setfill('='); //============================================================
+	cout << endl << endl;
 
-	cout << setw(50) << setfill('-') << "\n"; //-------------------------------------------------------------
+	cout << setw(60) << setfill('='); //============================================================
+	cout << endl;
 
 	cout << setw(15) << setfill(' ') << left << "|" << setw(33) << "TCT TRAIN TRANSPORT" << "|" << endl;
 	cout << setw(20) << setfill(' ') << left << "|" << setw(28) << "Invoice" << "|" << endl;
 
-	cout << setw(50) << setfill('-') << "\n"; //-------------------------------------------------------------
-
-	int price_per_seat;
-	if (train_no == 1 || train_no == 2){
-		price_per_seat = 50;
-	}
-	else if (train_no == 3 || train_no == 4) {
-		price_per_seat = 45;
-	}
-	cout << "\n";
+	cout << setw(60) << setfill('='); //============================================================
+	cout << endl;
 
 	cout << setw(5) << setfill(' ') << left << "|" << setw(20) << "Platinum number" << ": " << setw(21) << train_no << "|" << endl;
 	cout << setw(5) << setfill(' ') << left << "|" << setw(20) << "Number of seat" << ": " << setw(21) << pax << "|" << endl;
 	cout << setw(5) << setfill(' ') << left << "|" << setw(20) << "Price per seat" << ": " << setw(21) << price_per_seat << "|" << endl;
 
-	cout << setw(50) << setfill('-') << "\n"; //-------------------------------------------------------------
+	cout << setw(50) << setfill('='); //============================================================
+	cout << endl;
 
 	cout << setw(5) << setfill(' ') << left << "\n|" << setw(20) << "Total Price" << ": " << setw(22) << pax * price_per_seat << "|" << endl;
 
-	cout << setw(50) << setfill('-') << "\n"; //-------------------------------------------------------------
-	
+	cout << setw(50) << setfill('='); //============================================================
+	cout << endl;
+
 	cout << "\nPress any key to go to Payment Page...";
 	cin.get();
-	//payment();
+
+	choicePayment();
+
 }

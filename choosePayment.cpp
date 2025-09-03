@@ -8,6 +8,8 @@ void choicePayment() {
 	int choice;
 	bool valchoice=true;
 
+	system("cls");
+
 	cout << "+-------------------------------+" << endl;
 	cout << "|Payment Method |" << endl; 
 	cout << "+-------------------------------+\n" << endl;
