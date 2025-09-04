@@ -3,8 +3,22 @@
 #include<iomanip>
 #include<string>
 
-
 using namespace std;
+
+const int MAX_TICKETS = 100;
+const int MAX_SEATS_PER_TICKET = 10; // Adjust as needed
+
+struct Ticket {
+    string name;
+    int pax;
+    int train_no;
+    int departure_day;
+    string seats[MAX_SEATS_PER_TICKET];
+    int price_per_seat;
+};
+
+Ticket soldTickets[MAX_TICKETS];
+int ticketCount = 0;
 
 void displaycal();
 void time_table();
@@ -158,7 +172,8 @@ void add_ticket() {
 
 	cout << "[x] is already reserved." << endl;
 
-	for (int i = 1; i <= pax; i++) //loop for pax
+	// Collect seat selections
+	for (int i = 0; i < pax && i < MAX_SEATS_PER_TICKET; i++) //loop for pax
 	{
 		do {
 			
