@@ -8,10 +8,10 @@ void choicePayment() {
 	int choice;
 	bool valchoice=true;
 
-	system("cls");
+	
 
 	cout << "+-------------------------------+" << endl;
-	cout << "|Payment Method |" << endl; 
+	cout << "|         Payment Method        |" << endl; 
 	cout << "+-------------------------------+\n" << endl;
 	cout << " Press [0] Online Banking" << endl;
 	cout << " Press [1] E-Wallet" << endl;
@@ -33,10 +33,11 @@ void choicePayment() {
 			valchoice = true;
 			break;
 		}
-		cout << "\nPress any Key to View Your Ticket.\n";
+		
 		
 
 	}
+	
 
 
 }

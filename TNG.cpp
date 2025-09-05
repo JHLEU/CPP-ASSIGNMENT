@@ -1,50 +1,113 @@
 //code by michong
 #include<iostream>
 #include <conio.h>
-
+#include <thread>
+#include <chrono>
+#include <iomanip>
+#include <string>
 using namespace std;
 
+// Extern declarations to access ticket info and helpers from Add Ticket.cpp
+extern const int maximum_ticketperson;
+struct Ticket {
+    string name;
+    int pax;
+    int train_no;
+    int departure_day;
+    string seats[5];
+    int price_per_seat;
+};
+extern Ticket soldTickets[];
+extern int ticketCount;
+string getTrainName(int train_no);
+void menu_page();
+
 void TNG() {
-	system("cls");
-	string No, pin;
+    system("cls");
+    string No, pin;
 
-	cout << "+-------------------------------+" << endl;
-	cout << "|\tTNG E - Wallet\t| " << endl; 
-	cout << "+-------------------------------+" << endl << endl;
-	cout << "Enter Phone Number > ";
-	cin >> No;
+    cout << "+-------------------------------+" << endl;
+    cout << "|\tTNG E - Wallet\t| " << endl; 
+    cout << "+-------------------------------+" << endl << endl;
+    cout << "Enter Phone Number > ";
+    cin >> No;
 
-	while (No.size() != 10 && No.size() != 11){ // only can enter 10 digit
-		cout << "\n Invalid Input! Please Enter In a Valid Phone Number!" << endl;
-		cout << "Phone Number > ";
-		cin >> No;
+    // Validate phone number length (10 or 11 digits)
+    while (No.size() != 10 && No.size() != 11){
+        cout << "\n Invalid Input! Please Enter In a Valid Phone Number!" << endl;
+        cout << "Phone Number > ";
+        cin >> No;
+    }
 
-	}
+    // PIN entry and validation
+    bool validPIN = false;
+    while (!validPIN) {
+        char ch;
+        pin = "";
+        cout << "6 digits PIN: ";
+        while ((ch = _getch()) != '\r') {
+            if (isdigit(ch) && pin.size() < 6) {
+                cout << '*';
+                pin.push_back(ch);
+            }
+        }
+        if (pin.size() == 6) {
+            validPIN = true;
+        } else {
+            cout << endl;
+            cout << "\nPlease enter 6 digits." << endl;
+        }
+    }
+    cout << "\nPayment Successful!" << endl;
 
+    // Simulate ticket printing animation
+    cout << "Printing ticket..." << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "\033[32m" << "| "; // Green color bar
+        cout << "\033[0m";
+        this_thread::sleep_for(chrono::seconds(1));
+    }
 
-	bool validPIN = false; // check validation if false while loop again until true 
-	while (!validPIN) {
-		char ch;
-		pin = ""; // clear PIN input 
-		cout << "6 digits PIN: ";
-		while ((ch = _getch()) != '\r') { // read characters until enter is pressed 
-			if (isdigit(ch)) { // check if the character is a digit 
-				cout << '*'; // user enter PIN will become "*" 
-				pin.push_back(ch); // add the digit to the PIN string 
-			}
-		}
-		// check the pin is equal to 6 
-		if (pin.size() == 6) {
-			validPIN = true;
-		}
-		else {
-			cout << endl;
-			cout << "\nPlease enter 6 digits." << endl;
-		}
-	}
-	cout << "\nPayment Successful!" << endl;
+    system("cls"); // Clear screen before showing ticket
 
+    // Print ticket information after payment
+    if (ticketCount > 0) {
+        const Ticket& t = soldTickets[ticketCount - 1]; // Get the latest ticket
+        cout << setw(50) << setfill('=') << " " << endl;
+        cout << setfill(' ');
+        cout << setw(30) << setfill(' ') << "          TICKET INFORMATION" << endl;
+        cout << setw(50) << setfill('=') << " " << endl;
+        cout << setfill(' ');
+        cout << left << setw(20) << "Customer Name:" << t.name << endl;
+        cout << left << setw(20) << "Train:" << getTrainName(t.train_no) << endl;
+        cout << left << setw(20) << "Seats:";
+        // Display all booked seats
+        for (int i = 0; i < t.pax && i < 5; ++i) {
+            cout << t.seats[i];
+            if (i < t.pax - 1) cout << ", ";
+        }
+        cout << endl;
+        cout << left << setw(20) << "Departure Date:" << t.departure_day << "/9/2025" << endl;
+        cout << left << setw(20) << "Departure Time:";
+        // Show departure time based on train number
+        switch (t.train_no) {
+        case 1: cout << "08:00 AM"; break;
+        case 2: cout << "09:00 AM"; break;
+        case 3: cout << "10:00 AM"; break;
+        case 4: cout << "11:00 AM"; break;
+        default: cout << "-";
+        }
+        cout << endl;
+        cout << setw(50) << setfill('=') << " " << endl;
+        cout << setfill(' ');
+    }
+    else {
+        cout << "No ticket information available." << endl;
+    }
+
+    cout << "\nPress any key to return to menu...";
+    cin.ignore();
+    cin.get();
+    menu_page();
 }
-	
-	
 
