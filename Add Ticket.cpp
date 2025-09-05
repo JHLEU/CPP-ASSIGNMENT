@@ -5,19 +5,19 @@
 
 using namespace std;
 
-const int MAX_TICKETS = 100;
-const int MAX_SEATS_PER_TICKET = 10; // Adjust as needed
+const int max_tickets = 200;
+const int maximum_ticketperson = 5;
 
 struct Ticket {
     string name;
-    int pax;
+    int pax = 0;
     int train_no;
-    int departure_day;
-    string seats[MAX_SEATS_PER_TICKET];
-    int price_per_seat;
+    int departure_day = 0;
+    string seats[maximum_ticketperson];
+    int price_per_seat = 0;
 };
 
-Ticket soldTickets[MAX_TICKETS];
+Ticket soldTickets[max_tickets];
 int ticketCount = 0;
 
 void displaycal();
@@ -173,7 +173,7 @@ void add_ticket() {
 	cout << "[x] is already reserved." << endl;
 
 	// Collect seat selections
-	for (int i = 0; i < pax && i < MAX_SEATS_PER_TICKET; i++) //loop for pax
+	for (int i = 0; i < pax && i < maximum_ticketperson; i++) //loop for pax
 	{
 		do {
 			
@@ -192,6 +192,7 @@ void add_ticket() {
 				seat == "B10" || seat == "C10" || seat == "D10") {
 
 				cout << "\nSeat " << seat << " is successfully reserved." << endl;
+				soldTickets[ticketCount].seats[i] = seat;
 				valid_input = false;
 			}
 			else {
@@ -200,6 +201,19 @@ void add_ticket() {
 			}
 		} while (valid_input);
 	}
+
+	// Store ticket data in array
+    if (ticketCount < max_tickets) {
+        soldTickets[ticketCount].name = name;
+        soldTickets[ticketCount].pax = pax;
+        soldTickets[ticketCount].train_no = train_no;
+        soldTickets[ticketCount].departure_day = departure_day;
+        soldTickets[ticketCount].price_per_seat = price_per_seat;
+        ticketCount++;
+    } else {
+        cout << "Ticket storage is full. Cannot store more tickets." << endl;
+    }
+
 	cout << "press any key to Display receipt";
 	cin.get();
 
