@@ -54,9 +54,23 @@ void add_ticket() {
 
 	cout << "\nEnter name: ";
 	getline(cin >> ws, name);
-	cout << "Enter number of pax: ";
-	cin >> pax;
 	
+	//makesure pax is valid
+	bool valid_pax = false;
+	do {
+		valid_pax = false;
+
+		cout << "Enter number of pax: ";
+		cin >> pax;
+		
+		if(pax < 1 || pax > maximum_ticketperson) {
+			cout << "Invalid number of pax. Please enter a number between 1 and " << maximum_ticketperson << "." << endl;
+			valid_pax = true;
+		}
+		
+
+	} while (valid_pax == true);
+
 	//makesure train number is valid
 	do {
 		cout << "Enter train number[1~4]: ";

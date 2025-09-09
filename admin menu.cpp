@@ -24,7 +24,7 @@ void admin_menu()
 		cout << "\t\tPress [1] Sales report" << "\n"
 			<< "\t\tPress [0] Exit" << "\n";
 		cout << "============================================================" << endl;
-		cout << "Selection [1 - 4] : ";
+		cout << "Selection [0 - 1] : ";
 
 
 		cin >> choice;
