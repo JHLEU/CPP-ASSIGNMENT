@@ -6,9 +6,11 @@ using namespace std;
 
 void monthly_sales_report();
 void menu_page();
+void admin_menu();
 
 void admin_module() {
 
+	// Clear the screen
 	system("cls");
 	cout << "============================================================\n";
 	cout << "\t\t\tAdmin Login\n";
@@ -28,7 +30,7 @@ void admin_module() {
 	getline(cin >> ws, password);
 	cout << endl;
 
-	//count username and password lenght
+	//count username and password length
 	size_t username_length = username.length();
 	size_t password_length = password.length();
 
@@ -38,12 +40,11 @@ void admin_module() {
 		if (username_length < 4) {
 			cout << "Username must be at least 4 characters Long !" << endl;
 		}
-		else if (password_length < 4) {
+		if (password_length < 4) {
 			cout << "Password must be at least 4 characters Long !" << endl;
 		}
 
-		do
-		{
+		do {
 			cout << "Do you want to enter again ?\n"
 				<< "[      Y : Retry      ]  [N : Back to main menu]" << endl;
 			cin >> select;
@@ -54,12 +55,10 @@ void admin_module() {
 			switch (select) {
 			case 'Y':
 				admin_module();
-				break;
-
+				return;
 			case 'N':
 				menu_page();
-				break;
-
+				return;
 			default:
 				system("cls");
 				cout << "Please Enter Y or N only !" << endl;
@@ -68,52 +67,49 @@ void admin_module() {
 			}
 
 		} while (retry == true);
-
-
-
+		return;
 	}
 	else if (username == "admin" && password == "abc123") {
-					cout << "============================================================" << endl;
-					cout << "You have successfully Sign in !\n"
-						<< "Press Enter to proceed";
-					
-					cin.get();
-				
-					return;
-				}
-			}
-			
+		cout << "============================================================" << endl;
+		cout << "You have successfully Sign in !\n"
+			<< "Press Enter to proceed";
+		cin.get();
+		admin_menu();
 
-			// If no match found, show error and retry options
-			cout << "============================================================" << endl;
-			cout << "User not found or incorrect password!" << endl;
-			do {
-				cout << "Do you want to enter again ?\n"
-					<< "[      Y : Retry      ]  [ N : Back to main menu ]" << endl;
-				cout << "============================================================" << endl;
-				cout << "Selection : ";
-
-				cin >> select;
-				select = toupper(select);
-				cout << endl;
-
-				switch (select) {
-				case 'Y':
-					retry = false;
-					Sign_In();
-					return;
-				case 'N':
-					retry = false;
-					menu_page();
-					return;
-				default:
-					system("cls");
-					cout << "Please Enter Y or N only !" << endl;
-					retry = true;
-					break;
-				}
-			} while (retry == true);
-		}
 	}
+	else
+	{
 
+
+		// If no match found, show error and retry options
+		cout << "============================================================" << endl;
+		cout << "User not found or incorrect password!" << endl;
+		do {
+			cout << "Do you want to enter again ?\n"
+				<< "[      Y : Retry      ]  [ N : Back to main menu ]" << endl;
+			cout << "============================================================" << endl;
+			cout << "Selection : ";
+
+			cin >> select;
+			select = toupper(select);
+			cout << endl;
+
+			switch (select) {
+			case 'Y':
+				retry = false;
+				admin_module();
+				return;
+			case 'N':
+				retry = false;
+				menu_page();
+				return;
+			default:
+				system("cls");
+				cout << "Please Enter Y or N only !" << endl;
+				retry = true;
+				break;
+			}
+		} while (retry == true);
+		return;
+	}
 }

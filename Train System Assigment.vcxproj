@@ -124,6 +124,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Add Ticket.cpp" />
+    <ClCompile Include="admin menu.cpp" />
     <ClCompile Include="admin_module.cpp" />
     <ClCompile Include="choosePayment.cpp" />
     <ClCompile Include="feedback.cpp" />

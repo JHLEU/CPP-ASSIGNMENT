@@ -5,6 +5,7 @@
 #include<string>
 using namespace std;
 
+
 // Extern declarations to access ticket info from Add Ticket.cpp
 extern const int maximum_ticketperson;
 struct Ticket {
@@ -19,6 +20,7 @@ extern Ticket soldTickets[];
 extern int ticketCount;
 
 void menu_page();
+void option(string username);
 
 // Helper function to get train name by train number
 string getTrainName(int train_no) {
@@ -106,10 +108,11 @@ void onlineBank() {
                 cout << "No ticket information available." << endl;
             }
 
-            cout << "\nPress any key to return to menu...";
+            cout << "\nPress any key to return to option menu...";
             cin.ignore();
             cin.get();
-            return menu_page();
+            option(username);
+            return;
         }
         else {
             // Handle invalid bank selection

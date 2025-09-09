@@ -21,6 +21,7 @@ extern Ticket soldTickets[];
 extern int ticketCount;
 string getTrainName(int train_no);
 void menu_page();
+void option(string username);
 
 void TNG() {
     system("cls");
@@ -105,9 +106,9 @@ void TNG() {
         cout << "No ticket information available." << endl;
     }
 
-    cout << "\nPress any key to return to menu...";
+    cout << "\nPress any key to return to option menu...";
     cin.ignore();
     cin.get();
-    menu_page();
+    option(No);
 }
 
