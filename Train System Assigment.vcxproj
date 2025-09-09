@@ -124,6 +124,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Add Ticket.cpp" />
+    <ClCompile Include="admin menu.cpp" />
+    <ClCompile Include="admin_module.cpp" />
     <ClCompile Include="choosePayment.cpp" />
     <ClCompile Include="feedback.cpp" />
     <ClCompile Include="Logo.cpp" />
@@ -131,6 +133,7 @@
     <ClCompile Include="Main menu module.cpp" />
     <ClCompile Include="online bank.cpp" />
     <ClCompile Include="option.cpp" />
+    <ClCompile Include="sales report.cpp" />
     <ClCompile Include="Sign In module.cpp" />
     <ClCompile Include="time table module.cpp" />
     <ClCompile Include="Sign Up module.cpp" />

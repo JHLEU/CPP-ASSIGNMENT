@@ -24,7 +24,7 @@ void time_table() {
 	cout << setw(100) << setfill('-') << endl;
 
 	cout << setw(5)  << setfill(' ') << left << "1" 
-		<< setw(20) << "plantinum - 0123"
+		<< setw(20) << "TCTS - 5031"
 		<< setw(15) << "KL"
 		<< setw(15) << "pinang"
 		<< setw(15) << "08:00 AM"
@@ -32,7 +32,7 @@ void time_table() {
 		<< setw(15) << "RM 50" << endl;
 
 	cout << setw(5) << setfill(' ') << left << "2"
-		<< setw(20) << "plantinum - 0125"
+		<< setw(20) << "TCTS - 8987"
 		<< setw(15) << "pinang"
 		<< setw(15) << "KL"
 		<< setw(15) << "09:00 AM"
@@ -40,7 +40,7 @@ void time_table() {
 		<< setw(15) << "RM 50" << endl;
 
 	cout << setw(5) << setfill(' ') << left << "3"
-		<< setw(20) << "plantinum - 0709"
+		<< setw(20) << "TCTS - 0709"
 		<< setw(15) << "KL"
 		<< setw(15) << "johor"
 		<< setw(15) << "10:00 AM"
@@ -48,7 +48,7 @@ void time_table() {
 		<< setw(15) << "RM 45" << endl;
 
 	cout << setw(5) << setfill(' ') << left << "4"
-		<< setw(20) << "plantinum - 1023"
+		<< setw(20) << "TCTS - 1023"
 		<< setw(15) << "Johor"
 		<< setw(15) << "KL"
 		<< setw(15) << "11:00 AM"

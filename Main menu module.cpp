@@ -10,6 +10,7 @@ void feedBack();
 void logo();
 void sign_up();
 void Sign_In();
+void admin_module();
 
 void menu_page()
 {
@@ -53,7 +54,7 @@ void menu_page()
 
 
 		case 4:
-			//go to Admin module
+			admin_module();
 			break;
 
 

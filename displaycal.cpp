@@ -13,19 +13,14 @@ void displaycal () {
     cout << "========================================" << endl;
     cout << "Sun Mon Tue Wed Thu Fri Sat" << endl;
 
-    // display tap
+    // display spacing
     for (int i = 0; i < startDay; i++) {
         cout << "    ";
     }
 
     // print date
     for (int d = 1; d <= monthDays; ++d) {
-        if (d >= 23 && d <= 25) {
-            cout << "\033[32m"; // green
-        }
-        else {
-            cout << "\033[31m"; // red
-        }
+        cout << "\033[32m"; //apply green colour
 
         cout << setw(4) << setfill(' ') << d;
         if ((startDay + d) % 7 == 0) {
@@ -33,7 +28,7 @@ void displaycal () {
         }
     }
 
-    cout << "\033[0m" << endl; // reset color
+    cout << "\033[0m" << endl; // reset applied color
 }
 
 
