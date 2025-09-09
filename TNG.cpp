@@ -109,6 +109,6 @@ void TNG() {
     cout << "\nPress any key to return to option menu...";
     cin.ignore();
     cin.get();
-    option(No);
+    option(soldTickets[ticketCount - 1].name);
 }
 

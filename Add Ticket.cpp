@@ -155,7 +155,7 @@ void add_ticket() {
         else
             cout << setw(2) << "[" << seatLabels[i] << " ]";
         col++;
-        // Newline after every 4 seats for a grid-like display
+        // Newline after every 5 seats for a grid-like display
         if (col == 5) {
             cout << endl;
             col = 0;
